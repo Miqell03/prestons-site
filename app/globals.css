@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Preston's brand (from the Brand & Website Brief)
+   Primary Red #C61A21 · Cherry Red #E43A3D · Vintage Cream #EEE7D7 · Warm Ivory #F7F3EB · Chocolate #2B1C19
+   Contrast: red on ivory 5.6:1 ✓ · ivory on red 5.6:1 ✓ · chocolate on cream 13:1 ✓ */
+@theme {
+  --color-red: #c61a21;
+  --color-red-dark: #a3141a;
+  --color-cherry: #e43a3d;
+  --color-cream: #eee7d7;
+  --color-ivory: #f7f3eb;
+  --color-choc: #2b1c19;
+  --color-choc-2: #3d2a25;
+  --color-muted: #5e4c45;
+  --color-line: #ddd3c0;
+  --color-sold: #8a7d76;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dmsans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-size: 106.25%; /* 17px base: easy to read */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--color-ivory);
+  color: var(--color-choc);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+/* Let grid items shrink on narrow phones instead of spilling off-screen */
+.grid > * { min-width: 0; }
+h1, h2, h3, .serif { font-family: var(--font-serif); font-optical-sizing: auto; letter-spacing: -0.01em; }
+
+/* Display type: expressive, a little heritage */
+.t-display { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em; }
+.t-h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -0.015em; }
+.t-h2 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.1; }
+.t-h3 { font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+.t-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.t-lede { font-size: 1.2rem; line-height: 1.6; }
+
+/* Red-and-cream stripes (awning), used sparingly */
+.stripes { background: repeating-linear-gradient(90deg, var(--color-red) 0 18px, var(--color-ivory) 18px 36px); }
+.stripes-thin { background: repeating-linear-gradient(90deg, var(--color-red) 0 10px, var(--color-ivory) 10px 20px); }
+.checker {
+  background-color: var(--color-ivory);
+  background-image: conic-gradient(var(--color-red) 25%, transparent 0 50%, var(--color-red) 0 75%, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Buttons: big, clear, high contrast */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: 0 1.6rem; border-radius: 999px; font-weight: 700; font-size: 1.05rem; transition: background-color .15s, color .15s, border-color .15s; text-align: center; }
+.btn-red { background: var(--color-red); color: var(--color-ivory); }
+.btn-red:hover { background: var(--color-red-dark); }
+.btn-dark { background: var(--color-choc); color: var(--color-ivory); }
+.btn-dark:hover { background: var(--color-choc-2); }
+.btn-line { border: 2px solid currentColor; }
+.btn-line:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.btn-ivory { background: var(--color-ivory); color: var(--color-red); }
+.btn-ivory:hover { background: #fff; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="radio"]:focus-visible { outline: 3px solid var(--color-cherry); outline-offset: 3px; }
+
+.field { width: 100%; min-height: 3.25rem; border-radius: 14px; border: 2px solid var(--color-line); background: #fff; padding: .7rem 1rem; font-size: 1.05rem; }
+.field:focus { border-color: var(--color-choc); outline: none; }
+textarea.field { min-height: 8rem; }
+
+.prose-p p + p { margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
