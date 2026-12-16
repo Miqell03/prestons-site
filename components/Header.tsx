@@ -54,8 +54,8 @@ export function Header() {
             <img src="/brand/logo-red.png" alt="" width={400} height={130} className="h-auto w-[86px] min-[360px]:w-[100px] min-[400px]:w-[120px] md:w-[150px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 font-bold">
+          <nav aria-label="Main" className="hidden xl:block">
+            <ul className="flex items-center gap-0.5 whitespace-nowrap font-bold">
               <li ref={shopRef} className="relative">
                 <button
                   type="button"
@@ -105,7 +105,7 @@ export function Header() {
               <span className="hidden sm:inline">Cart</span>
               <span className="grid min-w-7 place-items-center rounded-full bg-ivory px-1.5 text-sm tabular-nums text-red">{count}</span>
             </button>
-            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="btn btn-line !min-h-12 !gap-1.5 !px-3 min-[400px]:!px-3.5 lg:hidden">
+            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="btn btn-line !min-h-12 !gap-1.5 !px-3 min-[400px]:!px-3.5 xl:!hidden">
               <Icon d="M4 7h16M4 12h16M4 17h16" />
               Menu
             </button>
