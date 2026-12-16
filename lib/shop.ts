@@ -1,4 +1,5 @@
 import "server-only";
+import { COPY } from "./copy";
 import { BOX_HANDLE, COLLECTIONS, ORIGINALS, PHOTOS, TYPES, type CollectionId, type TypeId } from "./catalog";
 
 export const SHOP_URL = "https://prestonscandyshop.com";
@@ -78,7 +79,11 @@ const typeOf = (handle: string): TypeId | null => TYPES.find((t) => t.handles.in
 const collectionsOf = (handle: string) => COLLECTIONS.filter((c) => c.handles.includes(handle)).map((c) => c.id);
 
 function normalize(p: RawProduct, plans: Map<number, Variant["sellingPlans"]>): Product {
-  const { description, ingredients, allergens } = split(p.body_html ?? "");
+  const fromShop = split(p.body_html ?? "");
+  const c = COPY[p.handle];
+  const description = c?.description ?? fromShop.description;
+  const ingredients = c && "ingredients" in c ? (c.ingredients ?? null) : fromShop.ingredients;
+  const allergens = c?.allergens ?? fromShop.allergens;
   const variants = p.variants.map((v) => ({
     id: v.id,
     title: v.title === "Default Title" ? "" : v.title.replace(/0z/, "oz"),
@@ -89,7 +94,7 @@ function normalize(p: RawProduct, plans: Map<number, Variant["sellingPlans"]>): 
   const prices = variants.map((v) => v.price);
   return {
     handle: p.handle,
-    title: p.title.replace(/\s+!$/, "").replace(/\s{2,}/g, " ").trim(),
+    title: c?.title ?? p.title.replace(/\s+!$/, "").replace(/\s{2,}/g, " ").trim(),
     description,
     ingredients,
     allergens,
@@ -102,7 +107,7 @@ function normalize(p: RawProduct, plans: Map<number, Variant["sellingPlans"]>): 
     type: typeOf(p.handle),
     collections: collectionsOf(p.handle),
     original: ORIGINALS.has(p.handle),
-    size: sizeOf(p, description),
+    size: c?.size ?? sizeOf(p, description),
   };
 }
 
