@@ -6,11 +6,18 @@ export const SITE = {
   city: "Burlingame",
   region: "CA",
   zip: "94010",
-  phone: "(650) 455-9237",
-  tel: "tel:+16504559237",
-  email: "javier.confectionary@gmail.com",
-  // TODO(Preston's): verified hours (brief: must be verified before launch)
-  hours: null as null | { days: string; time: string }[],
+  // Confirmed by Preston's by text, Dec 2026
+  phone: "(650) 344-3254",
+  tel: "tel:+16503443254",
+  email: "prestonscandy.broadway@gmail.com",
+  hours: [
+    { days: "Monday", time: "12 – 7 pm" },
+    { days: "Tuesday to Thursday", time: "12 – 8 pm" },
+    { days: "Friday & Saturday", time: "11 am – 9 pm" },
+    { days: "Sunday", time: "12 – 7 pm" },
+  ] as null | { days: string; time: string }[],
+  /** schema.org openingHours */
+  openingHours: ["Mo 12:00-19:00", "Tu-Th 12:00-20:00", "Fr-Sa 11:00-21:00", "Su 12:00-19:00"],
   instagram: "https://www.instagram.com/prestonscandy.broadway/",
   instagramHandle: "@prestonscandy.broadway",
   // TODO(Preston's): Facebook page link

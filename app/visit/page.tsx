@@ -4,7 +4,7 @@ import { PhotoPlaceholder } from "@/components/ProductImage";
 import { PageTitle } from "@/components/Section";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Visit Us", description: "Preston's Candy & Ice Cream, 1170 Broadway, Burlingame, CA 94010. (650) 455-9237." };
+export const metadata: Metadata = { title: "Visit Us", description: "Preston's Candy & Ice Cream, 1170 Broadway, Burlingame, CA 94010. (650) 344-3254." };
 
 export default function Visit() {
   return (

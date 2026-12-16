@@ -15,7 +15,7 @@ const FAQ: [string, React.ReactNode][] = [
   ["Do you make custom chocolates?", <>Yes: custom chocolates, personalized shapes and logos, wedding favors and corporate gifts. <Link href="/custom-orders" className="font-bold underline">Request a custom order</Link></>],
   ["Do your chocolates contain allergens?", "Our chocolates are made in a kitchen that also handles milk, soy, eggs, peanuts, tree nuts and wheat. Each product page lists its ingredients. If you have an allergy, please call us before ordering."],
   ["Which recipes are originals?", "Our honeycomb and peppermint chews are made from the original 1946 recipes. Many other treats are Javier's own creations."],
-  ["What are your store hours?", <>Please call us at <a href={SITE.tel} className="font-bold underline">{SITE.phone}</a> for today&rsquo;s hours.</>],
+  ["What are your store hours?", <>{SITE.hours?.map((h) => `${h.days}: ${h.time}`).join(". ")}. Holiday hours may change, so please call <a href={SITE.tel} className="font-bold underline">{SITE.phone}</a> if you&rsquo;re unsure.</>],
 ];
 
 export default function Faq() {

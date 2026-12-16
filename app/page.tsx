@@ -214,9 +214,17 @@ export default async function Home() {
             <p className="text-lg">
               <a href={SITE.tel} className="underline underline-offset-4">
                 {SITE.phone}
-              </a>{" "}
-              · Call for today&rsquo;s hours
+              </a>
             </p>
+            {SITE.hours && (
+              <ul className="mt-3 text-lg">
+                {SITE.hours.map((h) => (
+                  <li key={h.days}>
+                    <span className="font-bold">{h.days}:</span> {h.time}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="mt-6 grid gap-3 sm:flex">
               <a href={SITE.maps} target="_blank" rel="noopener" className="btn btn-red !min-h-14 !text-lg">
                 Get directions
