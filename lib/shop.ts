@@ -1,5 +1,5 @@
 import "server-only";
-import { BOX_HANDLE, COLLECTIONS, ORIGINALS, TYPES, type CollectionId, type TypeId } from "./catalog";
+import { BOX_HANDLE, COLLECTIONS, ORIGINALS, PHOTOS, TYPES, type CollectionId, type TypeId } from "./catalog";
 
 export const SHOP_URL = "https://prestonscandyshop.com";
 
@@ -94,7 +94,7 @@ function normalize(p: RawProduct, plans: Map<number, Variant["sellingPlans"]>): 
     ingredients,
     allergens,
     // serve photos from the store's own domain (same files as cdn.shopify.com)
-    images: p.images.map((i) => i.src.replace(/^https?:\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, "https://prestonscandyshop.com/cdn/shop/")),
+    images: [...(PHOTOS[p.handle] ?? []), ...p.images.map((i) => i.src.replace(/^https?:\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, "https://prestonscandyshop.com/cdn/shop/"))],
     variants,
     minPrice: Math.min(...prices),
     maxPrice: Math.max(...prices),

@@ -109,3 +109,15 @@ export const ORIGINALS = new Set(["honeycomb", "peppermint-chews"]);
 
 /** The Box of the Month product in Shopify, and its monthly subscription plan. */
 export const BOX_HANDLE = "the-box-club";
+
+/** Photos sent by Preston's (Dec 2026). Shown first, ahead of the Shopify photos. Files live in /public/photos. */
+export const PHOTOS: Record<string, string[]> = {
+  honeycomb: ["/photos/honeycomb-pile.jpg", "/photos/dark-honeycomb.jpg"],
+  "black-sesame-pine-nut": ["/photos/black-sesame-pine-nut.jpg"],
+  "apricot-bliss-chocolate-bar": ["/photos/apricot-bliss.jpg"],
+  "ginger-valencia-delight": ["/photos/ginger-valencia.jpg"],
+  "tropical-milk-chocolate-bar": ["/photos/tropical-milk.jpg"],
+  "glazed-cocoa-nib-pomegranate": ["/photos/glazed-cocoa-nib.jpg"],
+  "milk-chocolate-almond-toffee": ["/photos/milk-english-toffee.jpg"],
+  "5x-very-berry": ["/photos/very-berry.jpg"],
+};
