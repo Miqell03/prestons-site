@@ -102,13 +102,13 @@ export const COPY: Record<string, Copy> = {
   },
   "milk-chocolate-almond-toffee": {
     description: `Our classic chocolate butter crunch features rich, buttery toffee coated in silky milk chocolate and covered with almonds. A delicious combination of caramelized sweetness, creamy chocolate and a satisfying crunch. ${HANDCRAFTED}`,
-    // TODO(Preston's): the document's ingredient list (roasted peanuts, no almonds or chocolate) looks like it belongs to another product; confirm before showing
+    // TODO(Preston's): the document's list was the Peanut Brittle's (confirmed by text); real toffee ingredients still needed
     ingredients: null,
     allergens: "Made in a facility that also processes milk, soy, eggs, peanuts, tree nuts and wheat.",
   },
   "peanut-brittle": {
     description: `We still make our peanut brittle the old-fashioned way, using Preston's original copper candy-making pots. Golden, buttery and filled with peanuts, our brittle has that unmistakable crunch that makes this timeless candy a favorite across generations. ${HANDCRAFTED}`,
-    ingredients: null, // TODO(Preston's): blank in the document
+    ingredients: "Roasted peanuts, butter, sugar, glucose, Himalayan salt, baking soda.",
     allergens: FACILITY,
   },
   "vegan-brittle": {
@@ -138,7 +138,7 @@ export const COPY: Record<string, Copy> = {
   },
   "truffle-collection": {
     description: `Our truffle collection brings together fine chocolate, fruits, herbs, fresh cream and butter. We carefully craft each truffle to showcase its individual flavor, from rich chocolate notes to bright fruit and delicate herbal accents. ${HANDCRAFTED}`,
-    ingredients: null, // TODO(Preston's): blank in the document
+    ingredients: `${BITTER}, milk chocolate (pure cane sugar, full cream milk, cacao beans, cocoa butter, sunflower lecithin, vanilla beans), cream, glucose, butter, infused with these flavors: banana rum raisin, chai, champagne, ginger, 64%, port, mocha, Mayan Quest, whiskey, espresso, fresh mint and raspberry.`,
     allergens: FACILITY,
   },
   "chocolate-marzipan": {
@@ -149,7 +149,7 @@ export const COPY: Record<string, Copy> = {
   },
   "assorted-truffles": {
     description: `A selection of our handcrafted truffles, made with fine chocolate, fruits, herbs, fresh cream and butter. From the bold flavor of espresso to the refreshing taste of fresh mint, each truffle has a character of its own. Flavors: raspberry, espresso, fresh mint, almond, blueberry and Grand Marnier. ${HANDCRAFTED}`,
-    // TODO(Preston's): the document's ingredient list for this one is unclear; confirm before showing
+    // TODO(Preston's): the document's list here was Javier's Assorted (confirmed by text); real ingredients still needed
     ingredients: null,
     allergens: FACILITY,
     size: "About 6 pieces",
@@ -163,7 +163,7 @@ export const COPY: Record<string, Copy> = {
   "javier-assorted": {
     title: "Javier's Assorted Chocolates",
     description: `A selection of our most popular chocolates, handcrafted by our chocolatier, Javier Santiago. This assortment brings together a variety of flavors and textures in rich dark chocolate and creamy milk chocolate. ${HANDCRAFTED}`,
-    ingredients: `${BITTER}, milk chocolate (pure cane sugar, full cream milk, cacao beans, cocoa butter, sunflower lecithin, vanilla), gelatin.`,
+    ingredients: `${BITTER}, milk chocolate (pure cane sugar, full cream milk, cacao beans, cocoa butter, sunflower lecithin, vanilla beans), gelatin, cream, glucose, butter, infused with these flavors: caramel, clusters, cream, marshmallow, peanut, nuggets, mixed fruits and soft caramel coffee.`,
     allergens: FACILITY,
   },
   "the-box-club": {
