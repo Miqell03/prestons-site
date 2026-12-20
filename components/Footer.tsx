@@ -6,7 +6,7 @@ const COLS = [
   { title: "Shop", links: [["/shop", "Shop All"], ["/shop?c=bestsellers", "Bestsellers"], ["/shop?c=gifts", "Gifts"], ["/box-of-the-month", "Box of the Month"]] },
   { title: "Preston's", links: [["/our-story", "Our Story"], ["/ice-cream", "Ice Cream"], ["/visit", "Visit Us"]] },
   { title: "Work with us", links: [["/custom-orders", "Custom Orders"], ["/fundraising", "Fundraising"], ["/wholesale", "Wholesale"]] },
-  { title: "Help", links: [["/contact", "Contact"], ["/faq", "FAQs"], ["/shipping", "Shipping"], [`${SITE.shop}/policies/refund-policy`, "Refund policy"], [`${SITE.shop}/policies/terms-of-service`, "Terms"]] },
+  { title: "Help", links: [["/contact", "Contact"], ["/faq", "FAQs"], ["/shipping", "Shipping"], [`${SITE.shop}/policies/privacy-policy`, "Privacy policy"], [`${SITE.shop}/policies/refund-policy`, "Refund policy"], [`${SITE.shop}/policies/shipping-policy`, "Shipping policy"], [`${SITE.shop}/policies/terms-of-service`, "Terms of service"]] },
 ] as const;
 
 export function Footer() {

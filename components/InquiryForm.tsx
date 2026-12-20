@@ -45,6 +45,12 @@ export function InquiryForm({ topic, fields, submit, note }: { topic: string; fi
           {submit}
         </button>
         {note && <p className="mt-3 text-muted">{note}</p>}
+        <p className="mt-3 text-base text-muted">
+          We only use your details to reply to you. We never sell them.{" "}
+          <a href={`${SITE.shop}/policies/privacy-policy`} className="underline">
+            Privacy policy
+          </a>
+        </p>
       </div>
     </form>
   );

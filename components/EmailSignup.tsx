@@ -13,7 +13,7 @@ export function EmailSignup({ tone = "red" }: { tone?: "red" | "cream" }) {
           <h2 id="signup-title" className="t-h2">Something sweet in your inbox.</h2>
           <p className="t-lede mt-3 opacity-90">Seasonal batches, new creations and the occasional treat. No spam.</p>
         </div>
-        <form method="post" action={`${SITE.shop}/contact#newsletter`} acceptCharset="UTF-8" className="flex flex-col gap-3 sm:flex-row">
+        <form method="post" action={`${SITE.shop}/contact#newsletter`} acceptCharset="UTF-8" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <input type="hidden" name="form_type" value="customer" />
           <input type="hidden" name="utf8" value="✓" />
           <input type="hidden" name="contact[tags]" value="newsletter" />
@@ -24,6 +24,12 @@ export function EmailSignup({ tone = "red" }: { tone?: "red" | "cream" }) {
           <button type="submit" className={`btn ${dark ? "btn-ivory" : "btn-red"} !min-h-[3.25rem]`}>
             Sign up
           </button>
+          <p className="basis-full text-base opacity-90 sm:order-last">
+            By signing up you agree to get emails from Preston&rsquo;s. Unsubscribe anytime.{" "}
+            <a href={`${SITE.shop}/policies/privacy-policy`} className="font-bold underline">
+              Privacy policy
+            </a>
+          </p>
         </form>
       </div>
     </section>
