@@ -39,7 +39,7 @@ export default async function Home() {
           <div>
             <p className="t-kicker text-red">Sweet Since 1946.</p>
             <h1 className="t-display mt-3 text-balance">Handmade chocolates &amp; candies.</h1>
-            <p className="t-lede mt-4 text-muted">Made by hand, packed by hand and always in small batches at our candy shop in Burlingame, California.</p>
+            <p className="t-lede mt-4 text-muted">Made by hand in small batches at our Burlingame candy shop since 1946, and shipped right to your door.</p>
             <div className="mt-6 grid gap-3 sm:flex">
               <Link href="/shop?c=bestsellers" className="btn btn-red !min-h-14 !text-lg">
                 Shop bestsellers

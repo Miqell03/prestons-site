@@ -37,8 +37,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const picks: Pick[] = order
     .filter((p, i, a) => a.findIndex((x) => x.handle === p.handle) === i)
     .filter((p) => p.variants.length === 1 && p.available && p.handle !== "the-box-club")
-    .slice(0, 8)
-    .map((p) => ({ variantId: p.variants[0].id, handle: p.handle, title: p.title, variantTitle: "", price: p.variants[0].price, image: p.images[0] ?? "" }));
+    .slice(0, 24)
+    .map((p) => ({ variantId: p.variants[0].id, handle: p.handle, title: p.title, variantTitle: "", price: p.variants[0].price, image: p.images[0] ?? "", type: p.type }));
 
   return (
     <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>

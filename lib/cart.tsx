@@ -6,7 +6,7 @@ import { checkoutUrl } from "./format";
 /** What the cart needs to show a line without refetching the product. */
 export type CartItem = { variantId: number; handle: string; title: string; variantTitle: string; price: number; image: string; qty: number };
 /** One-tap suggestions for the "You may also like" lists. */
-export type Pick = Omit<CartItem, "qty">;
+export type Pick = Omit<CartItem, "qty"> & { type?: string | null };
 
 type Cart = {
   items: CartItem[];

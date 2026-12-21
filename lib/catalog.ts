@@ -121,3 +121,29 @@ export const PHOTOS: Record<string, string[]> = {
   "milk-chocolate-almond-toffee": ["/photos/milk-english-toffee.jpg"],
   "5x-very-berry": ["/photos/very-berry.jpg"],
 };
+
+/**
+ * "Goes well with" pairings for the cart suggestions, so they match what the shopper picked
+ * instead of always showing the same bestsellers. First = best match.
+ */
+export const PAIRS: Record<string, string[]> = {
+  honeycomb: ["peppermint-chews", "molasses-chews", "peanut-brittle"],
+  "peppermint-chews": ["honeycomb", "molasses-chews", "dark-chocolate-peppermint-bark"],
+  "molasses-chews": ["peppermint-chews", "honeycomb"],
+  "peanut-brittle": ["honeycomb", "vegan-brittle", "milk-chocolate-almond-toffee"],
+  "vegan-brittle": ["peanut-brittle", "black-sesame-pine-nut", "5x-very-berry"],
+  "milk-chocolate-almond-toffee": ["peanut-brittle", "honeycomb", "caramel-fleur-de-sel"],
+  "javier-assorted": ["truffle-collection", "caramel-fleur-de-sel", "meltaways"],
+  "truffle-collection": ["javier-assorted", "assorted-truffles", "meltaways"],
+  "assorted-truffles": ["truffle-collection", "javier-assorted", "chocolate-marzipan"],
+  meltaways: ["javier-assorted", "truffle-collection", "chocolate-marzipan"],
+  "caramel-fleur-de-sel": ["milk-pecan-patty", "dark-pecan-patty", "javier-assorted"],
+  "milk-pecan-patty": ["caramel-fleur-de-sel", "dark-pecan-patty", "chocolate-rocky-road-with-almond"],
+  "dark-pecan-patty": ["caramel-fleur-de-sel", "milk-pecan-patty", "chocolate-rocky-road-with-almond"],
+  "chocolate-rocky-road-with-almond": ["milk-pecan-patty", "caramel-fleur-de-sel", "honeycomb"],
+  "chocolate-marzipan": ["meltaways", "javier-assorted", "assorted-truffles"],
+  "viral-dubai-bar": ["all-natural-dark-chocolate-bar-collection", "glazed-sesame-pecan", "tropical-milk-chocolate-bar"],
+  "all-natural-dark-chocolate-bar-collection": ["viral-dubai-bar", "honeycomb", "javier-assorted"],
+};
+
+export const typeOfHandle = (handle: string): TypeId | null => TYPES.find((t) => t.handles.includes(handle))?.id ?? null;

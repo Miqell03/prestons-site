@@ -48,7 +48,7 @@ export function CartDrawer() {
             ))}
           </ul>
         )}
-        <Upsell n={items.length ? 2 : 3} title={items.length ? "Add something else?" : "Our bestsellers"} />
+        <Upsell n={items.length ? 2 : 3} title={items.length ? "Goes well with your order" : "Our bestsellers"} />
       </div>
       <div className="border-t border-line bg-cream px-5 py-4">
         <div className="flex items-baseline justify-between text-lg">

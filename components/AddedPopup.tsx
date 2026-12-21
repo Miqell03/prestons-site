@@ -48,7 +48,7 @@ export function AddedPopup() {
               View cart
             </button>
           </div>
-          <Upsell />
+          <Upsell title="Goes well with this" />
         </div>
       )}
     </Sheet>
